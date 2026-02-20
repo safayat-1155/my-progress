@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Routine - CSE 2D</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f4f8;
+      padding: 30px 15px;
+    }
+
+    .page {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+      padding: 24px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.3rem;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .routine-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 950px;
+      font-size: 0.74rem;
+    }
+
+    th, td {
+      border: 1.5px solid #b0bec5;
+      text-align: center;
+      vertical-align: middle;
+      padding: 5px 4px;
+      line-height: 1.35;
+    }
+
+    /* ── Header row ── */
+    .th-main {
+      background: #1a73e8;
+      color: white;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 8px 4px;
+    }
+
+    .th-day {
+      background: #1a73e8;
+      color: white;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 68px;
+    }
+
+    /* ── Day label cells ── */
+    .day-label {
+      background: #e8f0fe;
+      font-weight: 700;
+      color: #1a1a2e;
+      font-size: 0.8rem;
+    }
+
+    /* ── Empty cell ── */
+    .empty {
+      background: #fafafa;
+    }
+
+    /* ── Break cell ── */
+    .brk {
+      background: #f5f5f5;
+      color: #999;
+      font-style: italic;
+      font-size: 0.7rem;
+    }
+
+    /* ── Course cell colours ── */
+    .c-blue   { background: #bbdefb; color: #0d3c6e; }
+    .c-red    { background: #ffcdd2; color: #7f0000; }
+    .c-yellow { background: #fff9c4; color: #5d4037; }
+    .c-green  { background: #c8e6c9; color: #1b5e20; }
+    .c-teal   { background: #b2dfdb; color: #004d40; }
+    .c-orange { background: #ffe0b2; color: #7f3b00; }
+    .c-purple { background: #e1bee7; color: #4a148c; }
+    .c-pink   { background: #f8bbd0; color: #880e4f; }
+
+    .course-code {
+      font-weight: 700;
+      font-size: 0.73rem;
+      display: block;
+    }
+
+    .teacher {
+      font-size: 0.68rem;
+      display: block;
+      color: inherit;
+      opacity: 0.85;
+    }
+
+    .room {
+      font-size: 0.68rem;
+      display: block;
+      font-style: italic;
+      opacity: 0.8;
+    }
+
+    .lab-name {
+      font-size: 0.66rem;
+      display: block;
+      font-weight: 600;
+      margin-top: 2px;
+      border-top: 1px dashed rgba(0,0,0,0.2);
+      padding-top: 2px;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      justify-content: center;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      color: #333;
+    }
+
+    .legend-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <h1>Class Routine — CSE 2D (2D1+2D2)</h1>
+  <p class="subtitle">CSE0613124: Web Application and Design Lab &nbsp;|&nbsp; Spring Semester</p>
+
+  <div class="routine-wrapper">
+    <table>
+      <!-- TIME HEADER -->
+      <thead>
+        <tr>
+          <th class="th-day">Day</th>
+          <th class="th-main">08:00–09:00</th>
+          <th class="th-main">09:00–10:00</th>
+          <th class="th-main">10:00–11:00</th>
+          <th class="th-main">11:00–12:00</th>
+          <th class="th-main">12:00–01:00</th>
+          <th class="th-main">01:00–02:00</th>
+          <th class="th-main">02:00–03:00</th>
+          <th class="th-main">03:00–04:00</th>
+          <th class="th-main">04:00–05:00</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- ── SUNDAY ── -->
+        <tr>
+          <td class="day-label">Sunday</td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="c-blue" colspan="2">
+            <span class="course-code">GEE0613121-3D</span>
+            <span class="room">@ R-8-201</span>
+            <span class="lab-name">Multipurpose Hall II</span>
+          </td>
+          <td class="empty"></td>
+          <td class="c-yellow">
+            <span class="course-code">EEE03541LL-3D</span>
+            <span class="room">@ R-8-513</span>
+          </td>
+          <td class="c-green">
+            <span class="course-code">MATH04541LL-3D</span>
+            <span class="room">@ R-8-513</span>
+          </td>
+          <td class="c-teal">
+            <span class="course-code">EEE03541LL-3D (CMAC)</span>
+            <span class="room">@ R-8-513</span>
+          </td>
+          <td class="c-teal">
+            <span class="course-code">MATH04541LL-3D (TTC)</span>
+            <span class="room">@ R-8-605</span>
+          </td>
+        </tr>
+
+        <!-- ── MONDAY ── -->
+        <tr>
+          <td class="day-label">Monday</td>
+          <td class="c-red" colspan="2">
+            <span class="course-code">CSE0613120-3D (LMC)</span>
+            <span class="room">@ R-8-07</span>
+            <span class="lab-name">Software Engineering Lab</span>
+          </td>
+          <td class="c-pink">
+            <span class="course-code">EEE-3D (AP)</span>
+            <span class="room">@ R-8-05</span>
+            <span class="lab-name">Robotics Lab</span>
+          </td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="c-teal">
+            <span class="course-code">EEE04541LL-3D (CMAC)</span>
+            <span class="room">@ R-8-513</span>
+          </td>
+          <td class="empty"></td>
+          <td class="c-green">
+            <span class="course-code">MATH04541LL-3D (TTC)</span>
+            <span class="room">@ R-8-605</span>
+          </td>
+        </tr>
+
+        <!-- ── TUESDAY ── -->
+        <tr>
+          <td class="day-label">Tuesday</td>
+          <td class="c-blue">
+            <span class="course-code">CSE0613121-3D</span>
+            <span class="room">@ R-8-05</span>
+          </td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="c-yellow">
+            <span class="course-code">CSE0613121-3D (CHEM)</span>
+            <span class="room">@ R-8-513</span>
+          </td>
+          <td class="empty"></td>
+          <td class="c-purple">
+            <span class="course-code">CSE0613121-3D</span>
+            <span class="room">@ R-8-05</span>
+          </td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+        </tr>
+
+        <!-- ── WEDNESDAY ── -->
+        <tr>
+          <td class="day-label">Wednesday</td>
+          <td class="c-blue" colspan="2">
+            <span class="course-code">CSE0613121-3D (HGY)</span>
+            <span class="room">@ R-8-201</span>
+            <span class="lab-name">Multipurpose Hall II</span>
+          </td>
+          <td class="empty"></td>
+          <td class="c-red" colspan="2">
+            <span class="course-code">CSE0613121-3D</span>
+            <span class="room">@ R-8-07</span>
+            <span class="lab-name">Electronics Lab</span>
+          </td>
+          <td class="empty"></td>
+          <td class="c-orange" colspan="2">
+            <span class="course-code">CSE0613120-3D (PTFE, SRLME)</span>
+            <span class="room">@ R-8-605</span>
+            <span class="lab-name">Programming &amp; Simulator Lab</span>
+          </td>
+          <td class="c-pink">
+            <span class="course-code">Robotics Lab</span>
+            <span class="room">(Shown)</span>
+          </td>
+        </tr>
+
+        <!-- ── THURSDAY ── -->
+        <tr>
+          <td class="day-label">Thursday</td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="c-yellow">
+            <span class="course-code">CSE0613121-3D</span>
+            <span class="room">@ R-8-513</span>
+          </td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-box" style="background:#bbdefb;"></div> Theory (CSE)</div>
+    <div class="legend-item"><div class="legend-box" style="background:#ffcdd2;"></div> Lab (CSE)</div>
+    <div class="legend-item"><div class="legend-box" style="background:#fff9c4;"></div> Theory (EEE)</div>
+    <div class="legend-item"><div class="legend-box" style="background:#c8e6c9;"></div> Math</div>
+    <div class="legend-item"><div class="legend-box" style="background:#b2dfdb;"></div> Combined Lab</div>
+    <div class="legend-item"><div class="legend-box" style="background:#ffe0b2;"></div> Programming Lab</div>
+    <div class="legend-item"><div class="legend-box" style="background:#e1bee7;"></div> Theory (Other)</div>
+    <div class="legend-item"><div class="legend-box" style="background:#f8bbd0;"></div> Robotics</div>
+  </div>
+</div>
+</body>
+</html>
